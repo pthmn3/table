@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A-Level Study Timetable (Dark Mode)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            // Keeping your exact brand colors for the dots
+            mDot: '#7F77DD',
+            pDot: '#1D9E75',
+            cDot: '#D85A30',
+            ppDot: '#BA7517',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Dark mode optimized slots with semi-transparent backgrounds and borders */
+    .slot-m { background: rgba(55, 48, 163, 0.4); color: #a5b4fc; border: 1px solid rgba(79, 70, 229, 0.3); }
+    .slot-p { background: rgba(17, 94, 89, 0.4); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.3); }
+    .slot-c { background: rgba(154, 52, 18, 0.4); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.3); }
+    .slot-pp { background: rgba(146, 64, 14, 0.4); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .slot-r { background: rgba(51, 65, 85, 0.6); color: #cbd5e1; border: 1px solid rgba(71, 85, 105, 0.5); }
+    
+    /* Hide inactive phases */
+    .phase { display: none; }
+    .phase.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar for mobile tabs but allow scrolling */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen">
+
+<div class="max-w-5xl mx-auto p-3 sm:p-6 lg:p-8">
+  
+  <div class="flex flex-wrap gap-4 mb-5 sm:mb-6">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400"><div class="w-3 h-3 rounded-full bg-mDot shadow-[0_0_8px_rgba(127,119,221,0.6)]"></div>Combined maths</div>
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400"><div class="w-3 h-3 rounded-full bg-pDot shadow-[0_0_8px_rgba(29,158,117,0.6)]"></div>Physics</div>
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400"><div class="w-3 h-3 rounded-full bg-cDot shadow-[0_0_8px_rgba(216,90,48,0.6)]"></div>Chemistry</div>
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400"><div class="w-3 h-3 rounded-full bg-ppDot shadow-[0_0_8px_rgba(186,117,23,0.6)]"></div>Past papers</div>
+  </div>
+
+  <div class="flex overflow-x-auto gap-2 mb-6 sm:mb-8 pb-2 hide-scrollbar snap-x">
+    <button class="ptab active whitespace-nowrap px-4 py-2.5 rounded-lg border text-sm font-semibold transition-all cursor-pointer snap-start" style="border-color:#3730a3;color:#a5b4fc;background:#1e1b4b" onclick="showPhase(0,this)">Phase 1 — April</button>
+    <button class="ptab whitespace-nowrap px-4 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-sm font-medium hover:bg-slate-800 transition-all cursor-pointer snap-start" onclick="showPhase(1,this)">Phase 2 — May</button>
+    <button class="ptab whitespace-nowrap px-4 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-sm font-medium hover:bg-slate-800 transition-all cursor-pointer snap-start" onclick="showPhase(2,this)">Phase 3 — June</button>
+    <button class="ptab whitespace-nowrap px-4 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-sm font-medium hover:bg-slate-800 transition-all cursor-pointer snap-start" onclick="showPhase(3,this)">Phase 4 — July</button>
+    <button class="ptab whitespace-nowrap px-4 py-2.5 rounded-lg border border-slate-800 text-slate-400 text-sm font-medium hover:bg-slate-800 transition-all cursor-pointer snap-start" onclick="showPhase(4,this)">Phase 5 — August</button>
+  </div>
+
+  <div class="phase active" id="phase-0">
+    <div class="rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 border border-indigo-900" style="background:rgba(30,27,75,0.7)">
+      <h2 class="text-lg sm:text-xl font-bold mb-1 text-indigo-200">Phase 1 — Foundation & Syllabus Completion</h2>
+      <p class="text-xs sm:text-sm font-medium text-indigo-400">April 1 – April 30 · 4 weeks · Goal: Cover any remaining syllabus gaps, solidify fundamentals</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Daily study</div><div class="text-sm sm:text-base font-bold text-slate-200">8–9 hours</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Past papers</div><div class="text-sm sm:text-base font-bold text-slate-200">1–2 (diagnostic)</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Focus</div><div class="text-sm sm:text-base font-bold text-slate-200">Syllabus gaps</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">End goal</div><div class="text-sm sm:text-base font-bold text-slate-200">Full syllabus done</div></div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-mDot shadow-[0_0_8px_rgba(127,119,221,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Combined maths — April topics</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Algebra: polynomials, binomial theorem, partial fractions, inequalities</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Coordinate geometry: conic sections, circles, tangents, normals</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Trigonometry: all identities, equations, inverse trig, t-formulae</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Vectors & complex numbers: dot/cross product, loci in Argand plane</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-pDot shadow-[0_0_8px_rgba(29,158,117,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Physics — April topics</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Mechanics: kinematics, Newton's laws, projectile motion, friction</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Work, energy, power, momentum, collisions, circular motion</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Gravitation, SHM, elasticity (Hooke's law, Young's modulus)</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Thermal physics: temperature, heat capacity, gas laws, kinetic theory</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-cDot shadow-[0_0_8px_rgba(216,90,48,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Chemistry — April topics</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Atomic structure, periodicity, electron configuration, periodic trends</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Chemical bonding: ionic, covalent, metallic, VSEPR, intermolecular forces</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Stoichiometry: mole concept, all calculation types, empirical/molecular formula</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Energetics: enthalpy, Hess's law, bond enthalpies, Born-Haber cycle</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-lg">
+      <h3 class="font-semibold text-slate-200 mb-4 text-base sm:text-lg">April — weekly day structure</h3>
+      <div class="space-y-0">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Mon</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths 7–10am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 11am–2pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 3–6pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 7–8pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Tue</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 7–10am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths 11am–2pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 3–6pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 7–8pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Wed</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 7–10am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 11am–2pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths 3–6pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 7–8pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Thu</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths 7–10am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 11am–2pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 3–6pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 7–8pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Fri</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 7–10am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths 11am–2pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 3–6pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 7–8pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sat</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">1 diagnostic past paper (any subject)</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Error analysis PM</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sun</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Weak topic catch-up AM</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Rest PM — essential</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-indigo-950/40 border border-indigo-900/60 rounded-xl p-4 sm:p-5 shadow-lg">
+      <h3 class="font-semibold text-indigo-300 mb-3 text-base sm:text-lg">Phase 1 priorities</h3>
+      <div class="space-y-2">
+        <div class="flex gap-3 py-1 text-sm text-indigo-200"><span class="shrink-0 font-bold text-indigo-400">→</span><span class="leading-relaxed">Do one diagnostic past paper in week 1 to identify your biggest gaps — this tells you where to focus most.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-indigo-200"><span class="shrink-0 font-bold text-indigo-400">→</span><span class="leading-relaxed">Start an error notebook from day one — log every mistake with the corrected method.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-indigo-200"><span class="shrink-0 font-bold text-indigo-400">→</span><span class="leading-relaxed">Don't try to achieve perfection this month — the goal is coverage and understanding, not mastery.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase" id="phase-1">
+    <div class="rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 border border-teal-900" style="background:rgba(4,47,46,0.7)">
+      <h2 class="text-lg sm:text-xl font-bold mb-1 text-teal-200">Phase 2 — Deep Revision by Topic</h2>
+      <p class="text-xs sm:text-sm font-medium text-teal-400">May 1 – May 31 · 4 weeks · Goal: Master each topic through focused drilling and worked problems</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Daily study</div><div class="text-sm sm:text-base font-bold text-slate-200">9–10 hours</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Past papers</div><div class="text-sm sm:text-base font-bold text-slate-200">1 per week per subject</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Focus</div><div class="text-sm sm:text-base font-bold text-slate-200">Topic mastery</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">End goal</div><div class="text-sm sm:text-base font-bold text-slate-200">70%+ on all past papers</div></div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-mDot shadow-[0_0_8px_rgba(127,119,221,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Combined maths — May topics</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Calculus: differentiation (all rules), implicit, parametric, related rates</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Integration: all techniques — by parts, substitution, partial fractions, areas</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Differential equations + Mechanics: projectiles, connected particles, circular motion</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Statistics: probability, distributions (binomial, Poisson, normal), hypothesis testing</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-pDot shadow-[0_0_8px_rgba(29,158,117,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Physics — May topics</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Waves: superposition, interference, diffraction, standing waves, Doppler</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Optics: refraction, lenses (ray diagrams), optical instruments, polarisation</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Electricity: Kirchhoff's laws, capacitors (charge/discharge), internal resistance</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Electromagnetism: fields, induction (Faraday/Lenz), transformers, AC circuits</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-cDot shadow-[0_0_8px_rgba(216,90,48,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Chemistry — May topics</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Equilibrium: Kc/Kp, Le Chatelier, acid-base, buffer solutions, pH calculations</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Electrochemistry: redox balancing, electrolysis, electrode potentials, cells</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Kinetics: rate laws, rate-concentration graphs, Arrhenius equation, mechanisms</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Organic chemistry part 1: alkanes, alkenes, alcohols, halogenoalkanes — mechanisms</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-lg">
+      <h3 class="font-semibold text-slate-200 mb-4 text-base sm:text-lg">May — weekly day structure (intensified)</h3>
+      <div class="space-y-0">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Mon</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths drill 7–11am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics drill 12–4pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Error review 5–7pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Tue</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry drill 7–11am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths probs 12–4pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Error review 5–7pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Wed</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics drill 7–11am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry probs 12–4pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Error review 5–7pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Thu</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths drill 7–11am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics drill 12–4pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Weak topics 5–7pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Fri</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 7–11am</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths 12–3pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 3–5pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 6–7pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sat</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Timed past paper AM</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Mark & analyze PM</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sun</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Catch-up AM</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Full rest PM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-teal-950/40 border border-teal-900/60 rounded-xl p-4 sm:p-5 shadow-lg">
+      <h3 class="font-semibold text-teal-300 mb-3 text-base sm:text-lg">Phase 2 priorities</h3>
+      <div class="space-y-2">
+        <div class="flex gap-3 py-1 text-sm text-teal-200"><span class="shrink-0 font-bold text-teal-400">→</span><span class="leading-relaxed">Do 1 timed past paper per subject per week — start marking strictly against mark schemes.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-teal-200"><span class="shrink-0 font-bold text-teal-400">→</span><span class="leading-relaxed">Drill worked examples from your textbook on the current week's topic until you can solve them without help.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-teal-200"><span class="shrink-0 font-bold text-teal-400">→</span><span class="leading-relaxed">By end of May, you should be scoring 65–75% on past papers. If lower, adjust June plan accordingly.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase" id="phase-2">
+    <div class="rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 border border-orange-900" style="background:rgba(67,20,7,0.7)">
+      <h2 class="text-lg sm:text-xl font-bold mb-1 text-orange-200">Phase 3 — Past Papers & Weak Area Assault</h2>
+      <p class="text-xs sm:text-sm font-medium text-orange-400">June 1 – June 30 · 4 weeks · Goal: Heavy past paper practice, eliminate weak topics completely</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Daily study</div><div class="text-sm sm:text-base font-bold text-slate-200">9–10 hours</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Past papers</div><div class="text-sm sm:text-base font-bold text-slate-200">2–3 /wk /subject</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Focus</div><div class="text-sm sm:text-base font-bold text-slate-200">Papers + gaps</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">End goal</div><div class="text-sm sm:text-base font-bold text-slate-200">80%+ consistent</div></div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-mDot shadow-[0_0_8px_rgba(127,119,221,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Combined maths — June plan</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Past papers (Pure) + drill weak calculus areas identified from May</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Past papers (Applied) + statistics and mechanics problem sets</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Full mixed papers + advanced problem solving (proof, hard integration)</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Timed full papers (Pure + Applied) — simulate exam day conditions</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-pDot shadow-[0_0_8px_rgba(29,158,117,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Physics — June plan</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Modern physics: photoelectric effect, atomic models, nuclear decay</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Past papers — mechanics & electricity focus + graph questions</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Past papers — waves, optics, modern physics + practicals</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Full timed past papers — identify any remaining gaps, drill topics</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-cDot shadow-[0_0_8px_rgba(216,90,48,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Chemistry — June plan</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Organic part 2: carbonyls, carboxylic acids, amines, polymers</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Inorganic: transition metals, complex ions, d-block, trends</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Past papers — inorganic + physical chemistry calculations</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Full timed past papers — practise structuring long written answers</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-lg">
+      <h3 class="font-semibold text-slate-200 mb-4 text-base sm:text-lg">June — weekly day structure (past-paper intensive)</h3>
+      <div class="space-y-0">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Mon</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Maths paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Fix errors 11–1</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics 2–5</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 6–7</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Tue</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Physics paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Fix errors 11–1</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chemistry 2–5</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 6–7</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Wed</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Chem paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Fix errors 11–1</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths gaps 2–5</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Review 6–7</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Thu</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Maths probs 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Physics probs 11–2</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Chem probs 3–6</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Fri</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">2nd round papers (all) 7am–1pm</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Error analysis PM</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sat</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Full exam simulation (1 subject, full conditions)</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sun</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Weak areas only AM</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Rest + recharge PM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-orange-950/40 border border-orange-900/60 rounded-xl p-4 sm:p-5 shadow-lg">
+      <h3 class="font-semibold text-orange-300 mb-3 text-base sm:text-lg">Phase 3 priorities</h3>
+      <div class="space-y-2">
+        <div class="flex gap-3 py-1 text-sm text-orange-200"><span class="shrink-0 font-bold text-orange-400">→</span><span class="leading-relaxed">Aim to complete at least 8 full past papers per subject during June. Quantity matters here.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-orange-200"><span class="shrink-0 font-bold text-orange-400">→</span><span class="leading-relaxed">Keep a running score chart — seeing improvement is motivating and also shows where to focus.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-orange-200"><span class="shrink-0 font-bold text-orange-400">→</span><span class="leading-relaxed">Never leave an exam error unanalysed. Every wrong answer must be traced to a specific cause and fixed.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase" id="phase-3">
+    <div class="rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 border border-amber-900" style="background:rgba(69,26,3,0.7)">
+      <h2 class="text-lg sm:text-xl font-bold mb-1 text-amber-200">Phase 4 — Exam Simulation & Consolidation</h2>
+      <p class="text-xs sm:text-sm font-medium text-amber-400">July 1 – July 31 · 4 weeks · Goal: Peak performance, full exam conditions, max confidence</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Daily study</div><div class="text-sm sm:text-base font-bold text-slate-200">8–9 hours</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Past papers</div><div class="text-sm sm:text-base font-bold text-slate-200">Daily (rotating)</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Focus</div><div class="text-sm sm:text-base font-bold text-slate-200">Simulation + polish</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">End goal</div><div class="text-sm sm:text-base font-bold text-slate-200">85%+ on all papers</div></div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-mDot shadow-[0_0_8px_rgba(127,119,221,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Combined maths — July</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Full timed papers daily + target remaining error patterns</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">Hard problem sets (A* level) + full consolidation of all formula sheets</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Pure + Applied separate timed papers + review all proofs</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-indigo-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Final review: key formulas, common traps. No new learning.</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-pDot shadow-[0_0_8px_rgba(29,158,117,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Physics — July</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Daily past papers + unit consistency, significant figures, graphs</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">All derivations from memory + numerical problem speed drills</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Mixed topic papers + practical analysis + data interpretation</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-teal-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Final review: formula sheet, key diagrams (circuits, ray, waves)</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl mb-5 sm:mb-6 shadow-lg overflow-hidden">
+      <div class="flex items-center gap-3 p-3 sm:p-4 border-b border-slate-800 bg-slate-800/30">
+        <div class="w-3 h-3 rounded-full shrink-0 bg-cDot shadow-[0_0_8px_rgba(216,90,48,0.5)]"></div>
+        <h3 class="font-semibold text-slate-200 text-sm sm:text-base">Chemistry — July</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4">
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 1</div><div class="text-sm text-slate-300 leading-relaxed">Daily past papers + flashcard review of all definitions/reagents</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 2</div><div class="text-sm text-slate-300 leading-relaxed">All organic mechanisms from memory + inorganic tests/reactions</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 3</div><div class="text-sm text-slate-300 leading-relaxed">Full timed papers + structured answer practice for long questions</div></div>
+        <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50"><div class="text-xs text-orange-400 font-bold mb-1.5">Week 4</div><div class="text-sm text-slate-300 leading-relaxed">Final review: key equations, colours, solubility, organic summary</div></div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 shadow-lg">
+      <h3 class="font-semibold text-slate-200 mb-4 text-base sm:text-lg">July — weekly day structure (peak performance)</h3>
+      <div class="space-y-0">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Mon</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Maths paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-m">Fix 10:30–1</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Formula review PM</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Tue</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Physics paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-p">Fix 10:30–1</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Derivations PM</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Wed</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Chem paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-c">Fix 10:30–1</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Mechanisms PM</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Thu</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Maths paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Physics paper 12–3</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Error review 4–6</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Fri</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Chem paper 7–10</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">All 3: formula + definition revision 11am–4pm</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sat</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-pp">Full exam simulation day — 1 subject (all papers)</span></div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 py-3 border-b border-slate-800 last:border-0">
+          <div class="text-sm font-bold text-slate-400 w-10 shrink-0">Sun</div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Light review only</span><span class="text-xs px-2.5 py-1.5 rounded-md font-medium slot-r">Rest is part of the plan</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-amber-950/40 border border-amber-900/60 rounded-xl p-4 sm:p-5 shadow-lg">
+      <h3 class="font-semibold text-amber-300 mb-3 text-base sm:text-lg">Phase 4 priorities</h3>
+      <div class="space-y-2">
+        <div class="flex gap-3 py-1 text-sm text-amber-200"><span class="shrink-0 font-bold text-amber-400">→</span><span class="leading-relaxed">By July week 3, stop learning any new topics entirely. Only review and reinforce what you know.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-amber-200"><span class="shrink-0 font-bold text-amber-400">→</span><span class="leading-relaxed">Do at least one full "exam simulation day" per subject — wake up at exam time, no phone, strict conditions.</span></div>
+        <div class="flex gap-3 py-1 text-sm text-amber-200"><span class="shrink-0 font-bold text-amber-400">→</span><span class="leading-relaxed">Your sleep and physical health are now as important as your study hours. Protect both.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase" id="phase-4">
+    <div class="rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 border border-blue-900" style="background:rgba(23,37,84,0.7)">
+      <h2 class="text-lg sm:text-xl font-bold mb-1 text-blue-200">Phase 5 — Final Week & Exam Days</h2>
+      <p class="text-xs sm:text-sm font-medium text-blue-400">August (pre-exam) · Goal: Stay sharp, calm and confident — no cramming</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Daily study</div><div class="text-sm sm:text-base font-bold text-slate-200">4–5 hours max</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Past papers</div><div class="text-sm sm:text-base font-bold text-slate-200">Stop 2 days before</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Focus</div><div class="text-sm sm:text-base font-bold text-slate-200">Review only</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 sm:p-4 shadow-lg"><div class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wide mb-1 font-semibold">Sleep target</div><div class="text-sm sm:text-base font-bold text-slate-200">8 hrs minimum</div></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-5 sm:mb-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 sm:p-5 shadow-lg">
+        <h3 class="font-semibold text-slate-200 mb-4 text-base sm:text-lg">7 days before each exam</h3>
+        <div class="space-y-0">
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-slate-100 w-11 sm:w-12">Day 7</span><span class="leading-relaxed">Last full past paper for that subject — mark it, note any final gaps only.</span></div>
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-slate-100 w-11 sm:w-12">Day 6</span><span class="leading-relaxed">Review formula sheet, key definitions, organic mechanisms — light reading only.</span></div>
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-slate-100 w-11 sm:w-12">Day 5</span><span class="leading-relaxed">Go through your error notebook — remind yourself of recurring mistakes to avoid.</span></div>
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-slate-100 w-11 sm:w-12">Day 4</span><span class="leading-relaxed">Review derivations and proofs you've been asked to reproduce. Write them from memory.</span></div>
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-slate-100 w-11 sm:w-12">Day 3</span><span class="leading-relaxed">Very light review — just your summary notes. Max 3 hours. Exercise, eat well, sleep early.</span></div>
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-slate-100 w-11 sm:w-12">Day 2</span><span class="leading-relaxed">Prepare your exam kit (pens, calculator, ruler, ID). Brief notes glance only. Sleep by 9:30pm.</span></div>
+          <div class="flex gap-3 py-3 text-sm text-slate-300 border-b border-slate-800 last:border-0"><span class="shrink-0 font-bold text-blue-400 w-11 sm:w-12">Exam</span><span class="leading-relaxed">Good breakfast, arrive early, read the full paper before writing, show all working.</span></div>
+        </div>
+      </div>
+
+      <div class="space-y-5 sm:space-y-6">
+        <div class="bg-rose-950/30 border border-rose-900/50 rounded-xl p-4 sm:p-5 shadow-lg">
+          <h3 class="font-semibold text-rose-300 mb-3 text-base sm:text-lg">What to absolutely avoid</h3>
+          <div class="space-y-3">
+            <div class="flex gap-3 py-1 text-sm text-rose-200"><span class="shrink-0 font-bold text-rose-400">✗</span><span class="leading-relaxed">Trying to learn new topics or study unfamiliar material — this causes panic, not improvement.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-rose-200"><span class="shrink-0 font-bold text-rose-400">✗</span><span class="leading-relaxed">Staying up past midnight to study — sleep is more valuable than any extra hour of revision.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-rose-200"><span class="shrink-0 font-bold text-rose-400">✗</span><span class="leading-relaxed">Comparing your preparation to classmates — it creates anxiety with no benefit.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-rose-200"><span class="shrink-0 font-bold text-rose-400">✗</span><span class="leading-relaxed">Skipping meals or exercise — your brain needs fuel to perform at its best.</span></div>
+          </div>
+        </div>
+
+        <div class="bg-blue-950/40 border border-blue-900/60 rounded-xl p-4 sm:p-5 shadow-lg">
+          <h3 class="font-semibold text-blue-300 mb-3 text-base sm:text-lg">Inside the exam hall</h3>
+          <div class="space-y-3">
+            <div class="flex gap-3 py-1 text-sm text-blue-200"><span class="shrink-0 font-bold text-blue-400">1</span><span class="leading-relaxed">Spend the first 5 minutes reading the full paper and identifying your strongest questions.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-blue-200"><span class="shrink-0 font-bold text-blue-400">2</span><span class="leading-relaxed">Attempt every question — partial marks on a half-done answer are always better than a blank.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-blue-200"><span class="shrink-0 font-bold text-blue-400">3</span><span class="leading-relaxed">Show every step of working — method marks are awarded even for wrong final answers.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-blue-200"><span class="shrink-0 font-bold text-blue-400">4</span><span class="leading-relaxed">If stuck, move on immediately and return later. Don't let one question derail the rest.</span></div>
+            <div class="flex gap-3 py-1 text-sm text-blue-200"><span class="shrink-0 font-bold text-blue-400">5</span><span class="leading-relaxed">Use the last 10 minutes to check units, signs, and if answers are physically reasonable.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showPhase(idx, btn) {
+  // Hide all phases
+  document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+  
+  // Reset all tabs
+  document.querySelectorAll('.ptab').forEach(t => {
+    t.classList.remove('active', 'border-transparent');
+    t.classList.add('border-slate-800', 'text-slate-400', 'hover:bg-slate-800');
+    t.style.background = 'transparent';
+    t.style.borderColor = '';
+    t.style.color = '';
+  });
+
+  // Show active phase
+  document.getElementById('phase-' + idx).classList.add('active');
+  
+  // Style active tab
+  btn.classList.add('active');
+  btn.classList.remove('border-slate-800', 'text-slate-400', 'hover:bg-slate-800');
+  
+  // Dark mode optimized tab colors [bg, border, text]
+  const colors = [
+    ['#1e1b4b', '#3730a3', '#a5b4fc'], // Indigo (Phase 1)
+    ['#042f2e', '#115e59', '#5eead4'], // Teal (Phase 2)
+    ['#431407', '#9a3412', '#fdba74'], // Orange (Phase 3)
+    ['#451a03', '#92400e', '#fcd34d'], // Amber (Phase 4)
+    ['#172554', '#1e40af', '#93c5fd']  // Blue (Phase 5)
+  ];
+  
+  btn.style.background = colors[idx][0];
+  btn.style.borderColor = colors[idx][1];
+  btn.style.color = colors[idx][2];
+  
+  // On mobile, scroll the active tab into view smoothly
+  btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+}
+</script>
+
+</body>
+</html>
